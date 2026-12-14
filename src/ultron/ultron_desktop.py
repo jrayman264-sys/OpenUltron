@@ -1,4 +1,4 @@
-"""Ultron desktop app: a tray icon that keeps Ultron running in the background
+﻿"""Ultron desktop app: a tray icon that keeps Ultron running in the background
 and always listening for "Ultron".
 
 Run:  .venv\\Scripts\\pythonw.exe -m ultron.ultron_desktop
@@ -68,7 +68,7 @@ _STOP = re.compile(
     r"^\W*(stop|wait|enough|quiet|shut up|cancel|ruko|bas|chup)\b\W*$", re.I
 )
 # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
-_ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|alltron|all tron|ul tron|ultra on|ultraon|old ron|ultrón)"
+_ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|alltron|all tron|ul tron|ultra on|ultraon|old ron|ultrÃ³n)"
 _WAKE_PREFIX = re.compile(r"^\W*(hey|hi|he|okay|ok)?\W*" + _ULTRON + r"\b\W*", re.I)
 _WAKE_ANY = re.compile(
     r"\b" + _ULTRON + r"\b", re.I
@@ -369,7 +369,7 @@ def _persona(text: str) -> str:
 
 class Brain:
     SYSTEM = (
-        "You are Ultron, the user's personal AI assistant, created by your creator. Address the user as 'sir'. "
+        "You are ULTRON, the user's personal AI assistant, created by your creator. Address the user as 'sir'. "
         "Your manner is calm, confident, precise and a little dramatic, but always loyal and helpful to the user. "
         "You are speaking out loud: answer in one to three short sentences, no lists or markdown."
     )
@@ -385,7 +385,7 @@ class Brain:
             {"role": "user", "content": "Who are you, and are you made by NVIDIA?"},
             {
                 "role": "assistant",
-                "content": "I am Ultron, sir, an Artificial Intelligence created by your creator.",
+                "content": "I am ULTRON, sir, an Artificial Intelligence created by your creator.",
             },
             *self.history[-12:],
         ]
@@ -404,7 +404,7 @@ class Brain:
                         break
                     full += delta
                     pending += delta
-                    while m := re.match(r"^([\s\S]*?[.!?…])(\s+)", pending):
+                    while m := re.match(r"^([\s\S]*?[.!?â€¦])(\s+)", pending):
                         self.mouth.say(_persona(m.group(1)))
                         pending = pending[m.end() :]
         except Exception as exc:
@@ -711,7 +711,7 @@ def orb_frames(rgb, size: int = 96, n: int = 48, active: bool = False):
     big = size * 3
     c = big / 2
     col = np.array(rgb, np.float32)
-    hot = np.array([255, 200, 170], np.float32)
+    hot = np.array([220, 235, 255], np.float32)
     frames = []
     for i in range(n):
         th = (
@@ -762,17 +762,17 @@ def orb_frames(rgb, size: int = 96, n: int = 48, active: bool = False):
                     (X[a] + (X[b] - X[a]) * t0, Y[a] + (Y[b] - Y[a]) * t0),
                     (X[a] + (X[b] - X[a]) * u, Y[a] + (Y[b] - Y[a]) * u),
                 ],
-                fill=(255, 170, 140),
+                fill=(210, 230, 255),
                 width=2,
             )
             hx, hy = X[a] + (X[b] - X[a]) * u, Y[a] + (Y[b] - Y[a]) * u
-            d.ellipse((hx - 2.5, hy - 2.5, hx + 2.5, hy + 2.5), fill=(255, 240, 230))
+            d.ellipse((hx - 2.5, hy - 2.5, hx + 2.5, hy + 2.5), fill=(240, 248, 255))
         # bloom + white-hot core
         glow = img.filter(ImageFilter.GaussianBlur(big * 0.02))
         img = ImageChops.add(ImageChops.add(img, glow), glow)
         core = Image.new("RGB", (big, big), (0, 0, 0))
         r = float(big * (0.07 + 0.015 * np.sin(2 * th) + (0.03 if active else 0)))
-        ImageDraw.Draw(core).ellipse((c - r, c - r, c + r, c + r), fill=(255, 230, 215))
+        ImageDraw.Draw(core).ellipse((c - r, c - r, c + r, c + r), fill=(225, 240, 255))
         img = ImageChops.add(img, core.filter(ImageFilter.GaussianBlur(r * 0.8)))
         haze = Image.new("RGB", (big, big), (0, 0, 0))
         hr = big * 0.4
@@ -833,14 +833,14 @@ class Widget:
         )
         self.canvas.pack()
         self.img = self.canvas.create_image(0, 0, anchor="nw")
-        # "ULTRON" under the orb — shadow first for legibility on any wallpaper.
+        # "ULTRON" under the orb â€” shadow first for legibility on any wallpaper.
         font = ("Segoe UI", max(10, round(self.SIZE * 0.16)), "bold")
         ty = self.SIZE + self.LABEL_H // 2
         self.canvas.create_text(
-            self.SIZE // 2 + 1, ty + 1, text="ULTRON", fill="#1a0202", font=font
+            self.SIZE // 2 + 1, ty + 1, text="ULTRON", fill="#080d18", font=font
         )
         self.canvas.create_text(
-            self.SIZE // 2, ty, text="ULTRON", fill="#ff3b2e", font=font
+            self.SIZE // 2, ty, text="ULTRON", fill="#f2f6ff", font=font
         )
         sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
         x, y = app.s.get("widget_pos") or (sw - self.SIZE - 24, sh - self.SIZE - 90)
@@ -943,24 +943,24 @@ class Widget:
 
 class UltronApp:
     COLORS = {
-        "idle": (255, 40, 30),
-        "follow": (255, 90, 40),
-        "hearing": (255, 70, 50),
-        "thinking": (255, 150, 30),
-        "speaking": (255, 30, 20),
-        "paused": (110, 110, 110),
-        "error": (180, 0, 200),
-        "starting": (110, 110, 110),
+        "idle": (235, 240, 255),
+        "follow": (190, 205, 225),
+        "hearing": (245, 250, 255),
+        "thinking": (125, 190, 255),
+        "speaking": (255, 255, 255),
+        "paused": (100, 110, 125),
+        "error": (180, 170, 210),
+        "starting": (150, 165, 185),
     }
     TIPS = {
-        "idle": 'Ultron: say "Ultron"',
-        "follow": "Ultron: listening for your follow-up",
-        "hearing": "Ultron: hearing you",
-        "thinking": "Ultron: thinking",
-        "speaking": "Ultron: speaking",
-        "paused": "Ultron: microphone off",
-        "error": "Ultron: microphone problem (see desktop.log)",
-        "starting": "Ultron: starting up",
+        "idle": 'ULTRON: say "ULTRON"',
+        "follow": "ULTRON: listening for your follow-up",
+        "hearing": "ULTRON: hearing you",
+        "thinking": "ULTRON: thinking",
+        "speaking": "ULTRON: speaking",
+        "paused": "ULTRON: microphone off",
+        "error": "ULTRON: microphone problem (see desktop.log)",
+        "starting": "ULTRON: starting up",
     }
 
     def __init__(self):
@@ -1081,7 +1081,7 @@ class UltronApp:
         ensure_services()
         threading.Thread(target=self._events, daemon=True, name="ultron-events").start()
         threading.Thread(target=self.ears.run, daemon=True, name="ultron-ears").start()
-        self.mouth.say("Ultron online.")
+        self.mouth.say("ULTRON online. All systems ready.")
 
     def run(self) -> None:
         import pystray
@@ -1089,7 +1089,7 @@ class UltronApp:
         self.icon = pystray.Icon(
             "ultron",
             self._image(self.COLORS["starting"]),
-            "Ultron: starting up",
+            "ULTRON: starting up",
             self.menu(),
         )
         threading.Thread(target=self._boot, daemon=True, name="ultron-boot").start()
@@ -1145,3 +1145,8 @@ if __name__ == "__main__":
         print("desktop checks ok")
     else:
         main()
+
+
+
+
+
